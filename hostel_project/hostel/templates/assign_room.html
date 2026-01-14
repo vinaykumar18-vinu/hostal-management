@@ -1,0 +1,250 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Room</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            width: 360px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff5e62;
+            box-shadow: 0 0 6px rgba(255, 94, 98, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff5e62;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff9966;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #ff5e62;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>🏠 Assign Room</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="usn">Student USN</label>
+            <input type="text" name="usn" id="usn" placeholder="Enter student USN" required>
+
+            <label for="room">Available Rooms</label>
+            <select name="room" id="room" required>
+                <option value="" disabled selected>Select a room</option>
+                {% for room, student in rooms.items %}
+                    {% if student == None %}
+                        <option value="{{ room }}">Room {{ room }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+
+            <button type="submit">Assign Room</button>
+        </form>
+
+        <div class="back">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Room</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+            appearance: none;
+            background: white url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><polygon points='0,0 12,0 6,6' fill='%23333'/></svg>") no-repeat right 12px center;
+            background-size: 12px 12px;
+        }
+
+        select:focus {
+            border-color: #4b6cb7;
+            box-shadow: 0 0 8px rgba(75, 108, 183, 0.4);
+        }
+
+        option.full {
+            color: #dc3545; /* red for full rooms */
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #4b6cb7;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #182848;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #4b6cb7;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚪 Assign Room</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="usn">Student USN</label>
+        <input type="text" name="usn" id="usn" placeholder="Enter student USN" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:20px;">
+
+        <label for="room">Select Room</label>
+        <select name="room" id="room" required>
+            <option disabled selected>Select Room</option>
+            {% for room, count in rooms.items %}
+                <option value="{{ room }}" {% if count >= capacity %}class="full"{% endif %}>
+                    Room {{ room }} ({{ count }}/{{ capacity }}) {% if count >= capacity %}- Full{% endif %}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Assign Room</button>
+    </form>
+
+    <div class="back">
+        <a href="{% url 'home' %}">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,246 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Availability</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #1d976c, #93f9b9);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            animation: slideUp 0.5s ease;
+        }
+
+        .available {
+            background: #e6fff4;
+            color: #1d976c;
+            border-left: 6px solid #1d976c;
+        }
+
+        .occupied {
+            background: #ffeaea;
+            color: #d63031;
+            border-left: 6px solid #d63031;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .status.available {
+            background: #1d976c;
+        }
+
+        .status.occupied {
+            background: #d63031;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #1d976c;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>📊 Room Availability</h2>
+
+        <ul>
+            {% for room, student in rooms.items %}
+                <li class="{% if student %}occupied{% else %}available{% endif %}">
+                    <span>Room {{ room }}</span>
+
+                    {% if student %}
+                        <span class="status occupied">Occupied</span>
+                    {% else %}
+                        <span class="status available">Available</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="back">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Availability</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .room-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .room-card:hover {
+            background: #e2e6ea;
+        }
+
+        .room-number {
+            font-weight: 600;
+            font-size: 16px;
+            color: #4b6cb7;
+        }
+
+        .room-status {
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .available {
+            background: #28a745;
+            color: white;
+        }
+
+        .full {
+            background: #dc3545;
+            color: white;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #4b6cb7;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back a:hover {
+            color: #182848;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🛏️ Room Availability</h2>
+
+    {% for room, members in rooms.items %}
+    <div class="room-card">
+        <div class="room-number">Room {{ room }} ({{ members|length }}/{{ capacity }})</div>
+        {% if members|length == capacity %}
+            <div class="room-status full">❌ Full</div>
+        {% else %}
+            <div class="room-status available">✅ Available</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="back">
+        <a href="{% url 'home' %}">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>
